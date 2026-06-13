@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraSense - Real-Time Facial Emotion Detection</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="ambient-glow bg-glow-1"></div>
+  <div class="ambient-glow bg-glow-2"></div>
+
+  <div class="container">
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="logo-icon">✨</div>
+        <div class="logo-text">
+          <h1>AuraSense</h1>
+          <p>Real-Time Facial Emotion Analytics</p>
+        </div>
+      </div>
+      <span class="badge">YOLOv11 Enabled</span>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Input Section -->
+      <div class="dashboard-column">
+        <!-- Image Upload Card -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-icon">📁</span>
+            <h2>Image Upload</h2>
+          </div>
+          <form id="upload-form">
+            <div class="file-drop-area" id="drop-area">
+              <span class="upload-arrow">📤</span>
+              <p class="upload-text">Drag & drop your image here, or <span>browse</span></p>
+              <input type="file" id="image-input" accept="image/*" required style="display: none;" />
+            </div>
+            <div class="file-info" id="file-info-text">No file selected</div>
+            <button type="submit" class="btn-primary" id="btn-detect-upload">Analyze Image</button>
+          </form>
+        </section>
+
+        <!-- Webcam Live Feed Card -->
+        <section class="card">
+          <div class="card-header">
+            <span class="card-icon">📷</span>
+            <h2>Live Webcam Feed</h2>
+          </div>
+          <div class="video-container">
+            <video id="video" autoplay playsinline></video>
+            <div class="webcam-status-indicator" id="webcam-status">Webcam Ready</div>
+          </div>
+          <div class="buttons">
+            <button id="capture-btn" type="button" class="btn-secondary">Capture Frame</button>
+            <button id="detect-cam-btn" type="button" class="btn-primary" disabled>Analyze Captured Frame</button>
+          </div>
+          <canvas id="canvas" width="640" height="480" style="display: none;"></canvas>
+        </section>
+      </div>
+
+      <!-- Result Section -->
+      <div class="dashboard-column">
+        <section class="card result-card">
+          <div class="card-header">
+            <span class="card-icon">📊</span>
+            <h2>Emotion Analytics</h2>
+          </div>
+          
+          <div class="result-placeholder" id="placeholder-box">
+            <div class="placeholder-icon">👁️</div>
+            <p>Upload an image or capture a webcam frame to begin emotion analytics.</p>
+          </div>
+
+          <div class="result-content" id="result-content-box" style="display: none;">
+            <div class="output-preview">
+              <img id="output-image" alt="Detection result" class="result-image" />
+            </div>
+            <div class="analytics-details">
+              <h3>Detected Emotions</h3>
+              <div id="info"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>AuraSense © 2026. Powered by YOLOv11 & FastAPI.</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
